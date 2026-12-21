@@ -1,61 +1,71 @@
+import 'functions.dart';
+
 void main() {
-  //Task 1 ==> List --Student Names
+  // Task 1 ==> Personal Greeting
+  printWelcome("Ahmed", 20);
+  print(isAdult(20));
 
-  List<String>? studentsName = ["Ali", "Ahmed", "Saqr", "Anas", "Reda"];
-  studentsName.add("Magdy");
-  studentsName.remove("Ali");
-  print(studentsName);
-  print(studentsName.length);
-  print(studentsName.first);
+  //--------------------------------------------//
+  // Task 2 ==> Mini Calculator
+  print(add(10, 5));
+  print(subtract(10, 5));
+  print(multiply(10, 5));
+  print(divide(10, 5));
+  print(divide(10, 0));
 
-  //Task 2 ==> Set--Unique Numbers
-  Set<int>? uniqueNumbers = {10, 20, 30, 10, 40, 20};
-  //Set never store duplicate value
-  print(uniqueNumbers);
-  if (uniqueNumbers.contains(30)) {
-    print("Number 30 is found");
-  }
-  uniqueNumbers.remove(20);
-  print(uniqueNumbers);
+  //--------------------------------------------//
+  // Task 3 ==> Shopping Bill Calculator
+  print(calculateTotal(subtotal: 1000));
+  print(calculateTotal(subtotal: 1000, discount: 10));
+  print(calculateTotal(subtotal: 1000, discount: 10, tax: 14));
 
-  //Task 3 ==> Map--Product prices
-  Map<String, double>? productPrices = {
-    "T.V": 1000.0,
-    "Laptop": 2000.0,
-    "iphone": 30000.0,
-  };
-  print(productPrices.keys);
-  print(productPrices["Laptop"]);
-  print(productPrices["Fridge"]);
-  print(productPrices["Fridge"] ?? "0.0");
+  //--------------------------------------------//
+  // Task 4 ==> Student Marks Analyzer
+  List<double> marks = [85, 92, 45, 70, 50, 65];
+  print(calculateAverage(marks));
+  print(getHighestMark(marks));
+  print(getLowestMark(marks));
+  print(countPassedStudents(marks));
 
-  //Task 4 ==> Function --Greeting function
+  List<double> emptyMarks = [];
+  print(calculateAverage(emptyMarks));
+  print(getHighestMark(emptyMarks));
+  print(getLowestMark(emptyMarks));
+  print(countPassedStudents(emptyMarks));
 
-  greetUser("mohamed");
-  greetUser("Ramy");
-  greetUser(null);
+  //--------------------------------------------//
+  // Task 5 ==> Number Processor
+  List<int> numbers = [1, 2, 3, 4, 5];
+  print(processNumbers(numbers, doubleNumber));
+  print(processNumbers(numbers, squareNumber));
 
-  // Task 5 ==> Function --Calculate Age Function
-  print("The Age is ${calculateAge(2004)}");
-  print("The Age is ${calculateAge(1777)}");
-  print("The Age is ${calculateAge(null)}");
-}
+  //--------------------------------------------//
+  // Task 6 ==> Student Class
+  Student s1 = Student("Ahmed", 20, "A");
+  Student s2 = Student("Sara", 19, "B");
+  Student s3 = Student("Omar", 21, "C");
+  print("${s1.name} - ${s1.age} - ${s1.grade}");
+  print("${s2.name} - ${s2.age} - ${s2.grade}");
+  print("${s3.name} - ${s3.age} - ${s3.grade}");
 
-void greetUser(String? name) {
-  if (name == null) {
-    print("Hello, Guest");
-  } else {
-    print("Hello, $name");
-  }
-}
-
-int calculateAge(int? birthYear) {
-  int currentYear = 2026;
-  if (birthYear == null) {
-    return 0;
-  } else {
-    return currentYear - birthYear;
-  }
+  //--------------------------------------------//
+  // Task 7 ==> Product Inventory
+  Product p1 = Product(
+    name: "Laptop",
+    price: 25000,
+    quantity: 3,
+    category: "Electronics",
+  );
+  Product p2 = Product(name: "Pen", price: 10, quantity: 50);
+  Product p3 = Product(
+    name: "Mouse",
+    price: 500,
+    quantity: 12,
+    category: "Accessories",
+  );
+  print("${p1.name} - ${p1.price} - ${p1.quantity} - ${p1.category}");
+  print("${p2.name} - ${p2.price} - ${p2.quantity} - ${p2.category}");
+  print("${p3.name} - ${p3.price} - ${p3.quantity} - ${p3.category}");
 }
 
 // git init
