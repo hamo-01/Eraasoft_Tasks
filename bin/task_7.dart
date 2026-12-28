@@ -94,3 +94,9 @@ void main() {
   print("Programming Language: ${dev2.programmingLanguage}");
   dev2.displayRole();
 }
+// git init
+// git add README.md
+// git commit -m "first commit"
+// git branch -M main
+// git remote add origin https://github.com/hamo-01/Eraasoft_Tasks.git
+// git push -u origin main
